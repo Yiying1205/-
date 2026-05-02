@@ -1,0 +1,64 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main()
+{
+    int num;
+    int fair;
+    int price;
+    double ans=0;
+    cout<<"請輸入公仔的總款式數:"; cin>>num;
+    cout<<"請輸入每盒盲盒價格:"; cin>>price;
+    cout<<"獎池是否均勻公正(是:1，否:0):"; cin>>fair;
+    if(fair==1){
+        double temp=0;
+        for(int i=0;i<num;i++){
+            temp+=(double)num/(num-i);
+        }
+        temp*=price;
+        cout<<"平均花費為"<<temp<<"元"<<endl;
+    }
+    else if(fair==0){
+        vector<double> ex ;
+        vector<double> p ;
+        int c,h;
+        cout<<"請輸入普通款和隱藏款的權重比"<<endl;
+        cout<<"普通款的權重:"; cin>>c;
+        cout<<"隱藏款的權重:"; cin>>h;
+        int total; total=c*(num-1)+h;
+        for(int k=1;k<=num;k++){ //隱藏款在第k隻出現
+            int current=total;
+            double temp=1.0;
+            for(int i=2;i<=num;i++){
+                if((i-1)<k){
+                    current-=c;
+                }
+                else if((i-1)==k){
+                    current-=h;
+                }
+                else{
+                    current-=c;
+                }
+                temp += (double)total / current;
+            }
+            ex.push_back(temp);
+            
+            int ptotal=total-h;
+            int pcurrent=total;
+            double percent=1.0;
+            for(int i=1;i<k;i++){
+                percent *= (double)ptotal / pcurrent;
+                ptotal-=c;
+                pcurrent-=c;
+            }
+            percent*=(double)1/pcurrent;
+            p.push_back(percent);
+        }
+        for(int i=0;i<num;i++){
+            ans+=ex[i]*p[i];
+        }
+        cout<<"大約需要:"<<ans<<"抽"<<endl;
+        cout<<"期望花費成本約為"<<ans*price<<endl;
+    }
+    return 0;
+}
